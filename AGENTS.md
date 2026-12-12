@@ -6,18 +6,22 @@ A React and TypeScript demo that shows each form pattern twice: a poor version t
 
 The project uses pnpm, pinned in `package.json`. Don't use npm or yarn.
 
-- `pnpm install` installs dependencies. `pnpm-workspace.yaml` holds the supply chain rules: a new version must be public for 3 days, and only allowed packages may run install scripts. Don't loosen them to get an install through.
+- `pnpm install` installs dependencies. Use the Node version in `.nvmrc`. `pnpm-workspace.yaml` holds the supply chain rules: a new version must be public for 3 days, and only allowed packages may run install scripts. Don't loosen them to get an install through.
 - `pnpm dev` starts the dev server.
 - `pnpm lint` runs ESLint.
 - `pnpm test` runs the Vitest tests once. `pnpm test:watch` reruns them on change.
+- `pnpm test:e2e` builds the site and runs the Playwright tests in Chromium. Run `pnpm exec playwright install chromium` once first.
+- `pnpm typecheck` runs `tsc` on `src` and `e2e`.
 - `pnpm build` typechecks with `tsc`, then builds with Vite.
 - `pnpm run deploy` builds and publishes `dist/` to the `deploy` branch, which GitHub Pages serves. Only run it from `main`, and only when asked.
 
-Run lint, test and build before every PR. The CI workflow in `.github/workflows/ci.yml` does the same, but GitHub Actions doesn't start runs on push or PR for this repo yet. Start it by hand with `gh workflow run CI --ref <branch>`.
+Run lint, test, build and test:e2e before every PR. The CI workflow in `.github/workflows/ci.yml` does the same, but GitHub Actions doesn't start runs on push or PR for this repo yet. Start it by hand with `gh workflow run CI --ref <branch>`.
 
 ## Tests
 
-Tests sit next to the code they cover, as `*.test.ts(x)`, and run in jsdom. `pages/FormPage.test.tsx` renders both forms and checks them with axe-core and Testing Library. Its poor form tests fail if a poor version gets fixed, so keep them. jsdom has no layout, so color contrast and real focus rings need a browser.
+Tests sit next to the code they cover, as `*.test.ts(x)`, and run in jsdom. `pages/FormPage.test.tsx` renders both forms and checks them with axe-core and Testing Library. Its poor form tests fail if a poor version gets fixed, so keep them. jsdom has no layout, so color contrast and keyboard order are checked in the browser instead.
+
+Browser tests live in `e2e/`. They run axe with contrast, tab through both forms by keyboard, and compare each form's accessibility tree with the snapshots in `e2e/form.spec.ts-snapshots/`. Those snapshots also show what an AI agent sees. When a form changes on purpose, update them with `pnpm test:e2e --update-snapshots` and read the diff before committing: a change in the poor form's snapshot may mean it got fixed by accident.
 
 ## Structure
 
@@ -33,6 +37,7 @@ src/
   pages/               FormPage (variant "poor" | "better"), SuccessPage, TermsPage
   styles/              tokens.css (colors and the focus ring), index.css
   test/                setup.ts for Vitest
+e2e/                   Playwright tests and their ARIA snapshots
 ```
 
 ## Architecture rules

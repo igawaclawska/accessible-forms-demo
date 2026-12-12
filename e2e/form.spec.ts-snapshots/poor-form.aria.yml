@@ -1,0 +1,11 @@
+- text: Email Address
+- textbox "Enter a valid email address (e.g., name@example.com)."
+- text: Password
+- textbox "Must be at least 8 characters."
+- text: "Select your interests: Technology Design Music Team Size: 1 (Solo) 2-5 6+ Additional Comments"
+- textbox /Optional\. Max \d+ characters\./
+- checkbox
+- text: I agree to the
+- link "terms and conditions":
+  - /url: "#/terms"
+- button "Register"

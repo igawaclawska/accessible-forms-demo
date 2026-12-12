@@ -1,0 +1,34 @@
+- paragraph: Fields marked with * are required.
+- text: Email Address
+- textbox "Email Address" [invalid]
+- paragraph: Enter a valid email address (e.g., name@example.com).
+- text: Email is required Password
+- textbox "Password" [invalid]
+- button "Show password"
+- paragraph: Must be at least 8 characters.
+- text: Password is required
+- 'group "Select your interests: (required)"':
+  - text: ""
+  - checkbox "Technology" [invalid]
+  - text: Technology
+  - checkbox "Design" [invalid]
+  - text: Design
+  - checkbox "Music" [invalid]
+  - text: Music Please select at least one interest
+- group "Team Size:":
+  - text: ""
+  - radio "1 (Solo)"
+  - text: 1 (Solo)
+  - radio "2-5"
+  - text: 2-5
+  - radio "6+"
+  - text: 6+ Please select a team size
+- text: Additional Comments
+- textbox "Additional Comments"
+- text: /Optional\. \d+ out of \d+ characters left\./
+- checkbox "I agree to the terms and conditions (opens in a new tab)" [invalid]
+- text: I agree to the
+- link "terms and conditions (opens in a new tab)":
+  - /url: "#/terms"
+- text: You must accept the terms
+- button "Register"

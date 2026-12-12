@@ -1,4 +1,4 @@
-# Supply chain settings. See ROADMAP.md, phase 3.
+# Supply chain settings. AGENTS.md explains them.
 
 # Only these packages may run install scripts. Others fail the install.
 allowBuilds:
