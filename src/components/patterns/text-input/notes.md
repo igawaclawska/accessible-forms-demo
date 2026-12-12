@@ -7,7 +7,7 @@ A visible label isn't enough: it has to be connected to its input, and hints and
 - The `<label>` has no `htmlFor`, so it isn't connected to the input. It only looks like a label.
 - The helper text sits in `placeholder`. Browsers then use it as the field's name, and it disappears as soon as the user types.
 - The error is plain text below the field. Nothing tells assistive tech that the field is invalid or which text belongs to it.
-- The form sets `autoComplete="off"`, so browsers and password managers can't fill the email.
+- The form sets `autoComplete="off"`, which asks browsers not to autofill the email. Many browsers and password managers ignore it, but there's no `autocomplete="email"` to tell them what the field is for.
 
 ## Better version
 

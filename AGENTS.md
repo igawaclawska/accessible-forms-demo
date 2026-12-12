@@ -9,7 +9,7 @@ A React and TypeScript demo that shows each form pattern twice: a poor version t
 - `npm run build` typechecks with `tsc`, then builds with Vite.
 - `npm run deploy` builds and publishes `dist/` to the `deploy` branch, which GitHub Pages serves. Only run it from `main`, and only when asked.
 
-Run lint and build before every PR. GitHub Actions doesn't run on this repo yet, so nothing else will catch a failure.
+Run lint and build before every PR. The CI workflow in `.github/workflows/ci.yml` does the same, but GitHub Actions doesn't start runs for this repo yet, so don't rely on it.
 
 ## Structure
 
@@ -17,13 +17,13 @@ Run lint and build before every PR. GitHub Actions doesn't run on this repo yet,
 src/
   app/                 App routes, Header, Footer
   components/
-    ui/                Shared pieces: ErrorMessage, PoorErrorMessage, HelperText, icons
+    ui/                Shared pieces: ErrorMessage, PoorErrorMessage, HelperText, ErrorIcon
     patterns/<name>/   Poor.tsx, Better.tsx, their CSS modules, notes.md
     patterns/types.ts  One props interface per poor/better pair
   form/                fields.ts (values, field order, options), validation.ts,
                        useForm.ts, useFocusFirstError.ts
   pages/               FormPage (variant "poor" | "better"), SuccessPage, TermsPage
-  styles/              tokens.css (every color and the focus ring), index.css
+  styles/              tokens.css (colors and the focus ring), index.css
 ```
 
 ## Architecture rules
@@ -46,8 +46,8 @@ Changes that only restructure code must not change what users see. Compare both 
 - **Required fields:** set `required` and show a `*` with `aria-hidden="true"`. Checkbox groups can't use `required`, so add a visually hidden "(required)" to the legend.
 - **Hidden text:** use the global `visually-hidden` class for text only screen readers should hear.
 - **Custom checkboxes and radios:** keep the native input, hide it visually, and style its label. Never replace it with a clickable `<div>`.
-- **Focus:** keep a visible focus ring on every control, using `--focus-ring` from `tokens.css`. Respect `prefers-reduced-motion` when scrolling.
-- **Colors:** use the variables in `styles/tokens.css`. No raw color values in component CSS.
+- **Focus:** custom checkboxes and radios draw `--focus-ring` from `tokens.css`. Other controls still use the browser's default ring, which must stay visible: never remove an outline without replacing it. Respect `prefers-reduced-motion` when scrolling.
+- **Colors:** use the variables in `styles/tokens.css`. No raw color values in component CSS. The icons still have hard-coded fill and stroke colors, which phase 4 moves to tokens.
 
 ## Adding a pattern
 

@@ -12,7 +12,7 @@ A live counter should tell screen reader users how much room is left without rea
 - Connected label.
 - Two copies of the counter. The visible one is `aria-hidden`, so it isn't read twice. A visually hidden copy is an `aria-live="polite"` region linked with `aria-describedby`.
 - The hidden copy updates 2 seconds after the user stops typing, so the screen reader says "87 out of 100 characters left" in a pause, not after every key.
-- `maxLength` and the form both use the same 100-character limit, and the error is rendered and linked if the limit is exceeded.
+- `maxLength` and the form both cut input at the same 100-character limit. `validation.ts` also checks the length, and its error is rendered and linked, but the UI can't currently trigger it. It's a safety net.
 
 ## WCAG
 
