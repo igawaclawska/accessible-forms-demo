@@ -19,11 +19,15 @@ function renderForm(variant: Variant) {
 }
 
 // jsdom has no layout or colors, so contrast is checked in the browser instead.
+// Returns one "rule: elements" entry per violation, so a failure names the
+// elements to fix.
 async function axeViolations() {
   const { violations } = await axe.run(document.body, {
     rules: { "color-contrast": { enabled: false } },
   });
-  return violations.map((v) => v.id);
+  return violations.map(
+    (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`
+  );
 }
 
 const submit = () => screen.getByRole("button", { name: "Register" });
@@ -49,6 +53,35 @@ describe("better form", () => {
     // Errors are announced politely as the user meets them, never all at once.
     expect(document.getElementById("email-error")).toHaveAttribute("aria-live", "polite");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("describes every field with its helper and error, and marks the required ones", async () => {
+    const user = renderForm("better");
+    await user.click(submit());
+
+    const password = screen.getByLabelText(/^password/i);
+    expect(password).toBeRequired();
+    expect(password).toHaveAccessibleDescription(
+      "Must be at least 8 characters. Password is required"
+    );
+
+    // Checkbox groups can't use required, so the legend says it instead.
+    expect(
+      screen.getByRole("group", { name: /^select your interests:\s*\(required\)$/i })
+    ).toHaveAccessibleDescription("Please select at least one interest");
+
+    expect(screen.getByRole("group", { name: "Team Size:" })).toHaveAccessibleDescription(
+      "Please select a team size"
+    );
+    expect(screen.getByRole("radio", { name: "2-5" })).toBeRequired();
+
+    const comments = screen.getByRole("textbox", { name: /additional comments/i });
+    expect(comments).not.toBeRequired();
+    expect(comments).toHaveAccessibleDescription("Optional. 100 out of 100 characters left.");
+
+    const terms = screen.getByRole("checkbox", { name: /i agree to the terms/i });
+    expect(terms).toBeRequired();
+    expect(terms).toHaveAccessibleDescription("You must accept the terms");
   });
 
   it("skips valid fields and describes a group's error once, on the fieldset", async () => {
@@ -79,9 +112,9 @@ describe("better form", () => {
 
 // The poor form is broken on purpose. These tests fail if someone fixes it.
 describe("poor form", () => {
-  it("still fails axe, including the unlabeled terms checkbox", async () => {
+  it("still fails axe on the unlabeled terms checkbox", async () => {
     renderForm("poor");
-    expect(await axeViolations()).toContain("label");
+    expect(await axeViolations()).toContain("label: #terms");
   });
 
   it("leaves focus on the submit button after an empty submit", async () => {

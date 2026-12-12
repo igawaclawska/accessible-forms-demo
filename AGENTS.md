@@ -6,11 +6,12 @@ A React and TypeScript demo that shows each form pattern twice: a poor version t
 
 The project uses pnpm, pinned in `package.json`. Don't use npm or yarn.
 
-- `pnpm install` installs dependencies. `pnpm-workspace.yaml` holds the supply chain rules: a new version must be public for 3 days, and only allowed packages may run install scripts. Don't loosen them to get an install through.
+- `pnpm install` installs dependencies. Use the Node version in `.nvmrc`. `pnpm-workspace.yaml` holds the supply chain rules: a new version must be public for 3 days, and only allowed packages may run install scripts. Don't loosen them to get an install through.
 - `pnpm dev` starts the dev server.
 - `pnpm lint` runs ESLint.
 - `pnpm test` runs the Vitest tests once. `pnpm test:watch` reruns them on change.
 - `pnpm test:e2e` builds the site and runs the Playwright tests in Chromium. Run `pnpm exec playwright install chromium` once first.
+- `pnpm typecheck` runs `tsc` on `src` and `e2e`.
 - `pnpm build` typechecks with `tsc`, then builds with Vite.
 - `pnpm run deploy` builds and publishes `dist/` to the `deploy` branch, which GitHub Pages serves. Only run it from `main`, and only when asked.
 

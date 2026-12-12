@@ -4,7 +4,7 @@ This project is a simple example showing how to make forms more accessible using
 
 ## How to run it
 
-1. Install everything you need:
+1. Install everything you need. You need Node 26 (see `.nvmrc`) and [pnpm](https://pnpm.io/installation). pnpm switches to the version pinned in `package.json` by itself.
 
    ```bash
    pnpm install

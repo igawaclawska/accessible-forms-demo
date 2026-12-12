@@ -17,6 +17,7 @@ export default defineConfig({
   webServer: {
     command: `pnpm exec vite build && pnpm exec vite preview --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}/accessible-forms-demo/`,
-    reuseExistingServer: !process.env.CI,
+    // Always build fresh, so the tests never run against an old dist/.
+    reuseExistingServer: false,
   },
 });

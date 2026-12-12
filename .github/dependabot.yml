@@ -1,6 +1,9 @@
-# Weekly grouped updates. The cooldown matches pnpm's minimumReleaseAge, so
-# Dependabot doesn't propose versions pnpm would refuse to install.
-# Security updates are not delayed by the cooldown.
+# Weekly grouped version updates into develop. The cooldown matches pnpm's
+# minimumReleaseAge, so Dependabot doesn't propose versions pnpm would refuse
+# to install.
+# Security updates skip the cooldown and target main, but pnpm still refuses
+# a fix younger than 3 days. For an urgent fix, add the package to
+# minimumReleaseAgeExclude in pnpm-workspace.yaml.
 version: 2
 updates:
   - package-ecosystem: npm

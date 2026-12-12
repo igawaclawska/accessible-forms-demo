@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const BETTER = "#/";
@@ -6,12 +6,32 @@ const POOR = "#/poor-accessibility";
 
 const submit = (page: Page) => page.getByRole("button", { name: "Register" });
 
-// Unlike jsdom, a real browser lets axe check color contrast too.
+// Runs every axe rule, color contrast included, which jsdom can't check.
+// Returns one "rule: elements" entry per violation, so a failure names the
+// elements to fix. The full results are attached to the Playwright report.
 async function axeViolations(page: Page) {
-  const { violations } = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-    .analyze();
-  return violations.map((v) => v.id);
+  const results = await new AxeBuilder({ page }).analyze();
+  await test.info().attach("axe-results", {
+    body: JSON.stringify(results.violations, null, 2),
+    contentType: "application/json",
+  });
+  return results.violations.map(
+    (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`
+  );
+}
+
+async function tabTo(page: Page, locator: Locator) {
+  await page.keyboard.press("Tab");
+  await expect(locator).toBeFocused();
+}
+
+// Custom checkboxes and radios hide the native input and draw the focus
+// ring on its label instead.
+async function expectFocusRing(page: Page, inputId: string) {
+  await expect(page.locator(`label[for="${inputId}"]`)).not.toHaveCSS(
+    "outline-style",
+    "none"
+  );
 }
 
 test.describe("better form", () => {
@@ -24,50 +44,38 @@ test.describe("better form", () => {
     expect(await axeViolations(page)).toEqual([]);
   });
 
-  test("can be completed with the keyboard alone", async ({ page }) => {
+  test("can be completed with the keyboard alone, with a visible focus ring", async ({ page }) => {
     await page.goto(BETTER);
-    const focused = (locator: ReturnType<Page["getByRole"]>) =>
-      expect(locator).toBeFocused();
-
-    await page.keyboard.press("Tab");
-    await focused(page.getByRole("link", { name: "Poor Accessibility" }));
-    await page.keyboard.press("Tab");
-    await focused(page.getByRole("link", { name: "Enhanced Accessibility" }));
-
-    await page.keyboard.press("Tab");
-    await focused(page.getByRole("textbox", { name: /email address/i }));
+    const email = page.getByRole("textbox", { name: /email address/i });
+    await email.focus();
     await page.keyboard.type("name@example.com");
 
-    await page.keyboard.press("Tab");
-    await focused(page.getByLabel(/^password/i));
+    await tabTo(page, page.getByLabel(/^password/i));
     await page.keyboard.type("12345678");
+    await tabTo(page, page.getByRole("button", { name: "Show password" }));
 
-    await page.keyboard.press("Tab");
-    await focused(page.getByRole("button", { name: "Show password" }));
-
-    await page.keyboard.press("Tab");
-    await focused(page.getByRole("checkbox", { name: "Technology" }));
+    const technology = page.getByRole("checkbox", { name: "Technology" });
+    await tabTo(page, technology);
+    await expectFocusRing(page, "interest-tech");
     await page.keyboard.press("Space");
-    await expect(page.getByRole("checkbox", { name: "Technology" })).toBeChecked();
+    await expect(technology).toBeChecked();
+    await tabTo(page, page.getByRole("checkbox", { name: "Design" }));
+    await tabTo(page, page.getByRole("checkbox", { name: "Music" }));
 
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
-    await focused(page.getByRole("radio", { name: "1 (Solo)" }));
+    await tabTo(page, page.getByRole("radio", { name: "1 (Solo)" }));
+    await expectFocusRing(page, "teamSize-1");
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("radio", { name: "2-5" })).toBeChecked();
 
-    await page.keyboard.press("Tab");
-    await focused(page.getByRole("textbox", { name: /additional comments/i }));
+    await tabTo(page, page.getByRole("textbox", { name: /additional comments/i }));
 
-    await page.keyboard.press("Tab");
-    await focused(page.getByRole("checkbox", { name: /i agree to the terms/i }));
+    const terms = page.getByRole("checkbox", { name: /i agree to the terms/i });
+    await tabTo(page, terms);
+    await expect(terms).not.toHaveCSS("outline-style", "none");
     await page.keyboard.press("Space");
 
-    await page.keyboard.press("Tab");
-    await focused(page.getByRole("link", { name: /terms and conditions/i }));
-    await page.keyboard.press("Tab");
-    await focused(submit(page));
+    await tabTo(page, page.getByRole("link", { name: /terms and conditions/i }));
+    await tabTo(page, submit(page));
     await page.keyboard.press("Enter");
 
     await expect(
@@ -88,21 +96,18 @@ test.describe("better form", () => {
 
 // The poor form is broken on purpose. These tests fail if someone fixes it.
 test.describe("poor form", () => {
-  test("still fails axe, including the unlabeled fields", async ({ page }) => {
+  test("still fails axe on the unlabeled terms checkbox", async ({ page }) => {
     await page.goto(POOR);
-    expect(await axeViolations(page)).toContain("label");
+    expect(await axeViolations(page)).toContain("label: #terms");
   });
 
   test("skips the interest and team size options when tabbing", async ({ page }) => {
     await page.goto(POOR);
-    await page.getByRole("textbox").first().focus();
-
-    await page.keyboard.press("Tab");
-    await expect(page.locator("#password")).toBeFocused();
+    await page.locator("#email").focus();
+    await tabTo(page, page.locator("#password"));
 
     // The options are clickable divs, so Tab jumps straight past them.
-    await page.keyboard.press("Tab");
-    await expect(page.locator("#additionalComments")).toBeFocused();
+    await tabTo(page, page.locator("#additionalComments"));
   });
 
   test("matches its accessibility tree, before and after an empty submit", async ({ page }) => {
