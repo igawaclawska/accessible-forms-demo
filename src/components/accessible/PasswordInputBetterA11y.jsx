@@ -7,6 +7,8 @@ import EyeIcon from "./icons/EyeIcon";
 export default function PasswordInputBetterA11y({
   id,
   label,
+  autoComplete,
+  required,
   value,
   onChange,
   onBlur,
@@ -21,17 +23,22 @@ export default function PasswordInputBetterA11y({
 
   return (
     <div className={styles.inputContainer}>
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>
+        {label}
+        {required && <span aria-hidden="true"> *</span>}
+      </label>
       <div className={styles.inputRow}>
         <input
           ref={inputRef}
           id={id}
           type={showPassword ? "text" : "password"}
+          autoComplete={autoComplete}
+          required={required}
           value={value}
           onChange={onChange}
           onBlur={onBlur}
           aria-invalid={!!error}
-          aria-describedby={`${helperId} ${errorId}`}
+          aria-describedby={[helperId, errorId].filter(Boolean).join(" ") || undefined}
         />
         <button
           className={styles.eyeButton}

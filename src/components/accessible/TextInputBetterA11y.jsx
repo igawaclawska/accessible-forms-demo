@@ -5,6 +5,9 @@ import HelperTextBetterA11y from "./HelperTextBetterA11y";
 export default function TextInputBetterA11y({
   id,
   label,
+  type = "text",
+  autoComplete,
+  required,
   value,
   onChange,
   onBlur,
@@ -17,16 +20,21 @@ export default function TextInputBetterA11y({
 
   return (
     <div className={styles.inputContainer}>
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>
+        {label}
+        {required && <span aria-hidden="true"> *</span>}
+      </label>
       <input
         id={id}
         ref={inputRef}
-        type="text"
+        type={type}
+        autoComplete={autoComplete}
+        required={required}
         value={value}
         onChange={onChange}
         onBlur={onBlur}
         aria-invalid={!!error}
-        aria-describedby={`${helperId} ${errorId}`}
+        aria-describedby={[helperId, errorId].filter(Boolean).join(" ") || undefined}
       />
       <HelperTextBetterA11y id={helperId} helperText={helperText} />
       <ErrorMessageBetterA11y error={error} id={errorId} />

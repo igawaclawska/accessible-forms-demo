@@ -1,32 +1,34 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
-export default function useFocusFirstErrorField(errors, refs, fieldOrder) {
+// After each submit, moves focus to the first field with an error, so a
+// screen reader announces that field's label, invalid state and error text.
+// It runs after render, once aria-invalid and the error message are in place.
+export default function useFocusFirstErrorField(
+  errors,
+  refs,
+  fieldOrder,
+  submitCount
+) {
+  const handledSubmit = useRef(0);
+
   useEffect(() => {
-    if (!errors || !refs) return;
+    if (submitCount === handledSubmit.current) return;
+    handledSubmit.current = submitCount;
 
-    const orderedFields = fieldOrder || Object.keys(errors);
-    const errorFields = orderedFields.filter((key) => errors[key]);
-    if (errorFields.length === 0) return;
+    const firstError = fieldOrder.find((field) => errors[field]);
+    if (!firstError) return;
 
-    const firstError = errorFields[0];
     const ref = refs[firstError];
-    const errorValue = errors[firstError];
+    const element = Array.isArray(ref) ? ref[0]?.current : ref?.current;
+    if (!element) return;
 
-    const getErrorIndex = (errorArr) =>
-      Array.isArray(errorArr) ? errorArr.findIndex(Boolean) || 0 : 0;
-
-    if (Array.isArray(ref)) {
-      const errorIndex = getErrorIndex(errorValue);
-      if (ref[errorIndex]?.current) {
-        ref[errorIndex].current.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
-        ref[errorIndex].current.focus();
-      }
-    } else if (ref?.current) {
-      ref.current.scrollIntoView({ behavior: "smooth", block: "center" });
-      ref.current.focus();
-    }
-  }, [errors, refs, fieldOrder]);
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    element.focus({ preventScroll: true });
+    element.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "center",
+    });
+  }, [errors, refs, fieldOrder, submitCount]);
 }
