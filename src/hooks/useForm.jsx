@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { validate } from "../utils/formValidation";
+import { COMMENTS_MAX_LENGTH } from "../constants/formFields";
 
 function getFieldValue(e, field) {
   return field === "accepted" ? e.target.checked : e.target.value;
@@ -21,6 +22,7 @@ export default function useForm(initialValues) {
   const [formData, setFormData] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [visitedFields, setVisitedFields] = useState({});
+  const [submitCount, setSubmitCount] = useState(0);
 
   const handleChange = (field) => (e) => {
     const value = getFieldValue(e, field);
@@ -81,7 +83,7 @@ export default function useForm(initialValues) {
   };
 
   const handleAdditionalCommentsChange = (e, field = "additionalComments") => {
-    const value = e.target.value.slice(0, 500);
+    const value = e.target.value.slice(0, COMMENTS_MAX_LENGTH);
     setFormData((f) => ({ ...f, [field]: value }));
     if (visitedFields[field]) {
       setErrors((prev) => ({
@@ -98,6 +100,7 @@ export default function useForm(initialValues) {
     e.preventDefault();
     const validationErrors = validate(formData);
     setErrors(validationErrors);
+    setSubmitCount((count) => count + 1);
     setVisitedFields(
       Object.keys(formData).reduce((acc, key) => ({ ...acc, [key]: true }), {})
     );
@@ -110,6 +113,7 @@ export default function useForm(initialValues) {
     formData,
     errors,
     visitedFields,
+    submitCount,
     handleChange,
     handleMultipleChoice,
     handleBlur,

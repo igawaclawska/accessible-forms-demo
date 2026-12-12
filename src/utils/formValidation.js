@@ -1,3 +1,5 @@
+import { COMMENTS_MAX_LENGTH } from "../constants/formFields";
+
 export const validate = (values) => {
   const errors = {};
   // if (!values.fullName) {
@@ -29,9 +31,11 @@ export const validate = (values) => {
   if (!values.teamSize) {
     errors.teamSize = "Please select a team size";
   }
-  if (values.additionalComments && values.additionalComments.length > 500) {
-    errors.additionalComments =
-      "Additional comments must be 500 characters or less";
+  if (
+    values.additionalComments &&
+    values.additionalComments.length > COMMENTS_MAX_LENGTH
+  ) {
+    errors.additionalComments = `Additional comments must be ${COMMENTS_MAX_LENGTH} characters or less`;
   }
   return errors;
 };

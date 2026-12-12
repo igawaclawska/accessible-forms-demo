@@ -9,17 +9,17 @@ export default function RadioGroupBetterA11y({
   onBlur,
   error,
   name,
+  required,
   inputRef,
 }) {
   const groupName = name || label.replace(/\s/g, "").toLowerCase();
-  const errorId = error ? `${groupName}-error` : "";
+  const errorId = error ? `${groupName}-error` : undefined;
 
   return (
-    <fieldset
-      className={styles.styledRadioGroup}
-      aria-describedby={`${errorId}`}
-    >
-      <legend className={styles.radioGroupLabel}>{label}:</legend>
+    <fieldset className={styles.styledRadioGroup} aria-describedby={errorId}>
+      <legend className={styles.radioGroupLabel}>
+        {label}:{required && <span aria-hidden="true"> *</span>}
+      </legend>
       {options.map((option, idx) => {
         const optionId = `${groupName}-${option.value.replace(
           /[^a-zA-Z0-9]/g,
@@ -34,6 +34,7 @@ export default function RadioGroupBetterA11y({
               name={groupName}
               value={option.value}
               checked={selected === option.value}
+              required={required}
               onChange={onChange}
               onBlur={onBlur}
               className={styles.styledInput}

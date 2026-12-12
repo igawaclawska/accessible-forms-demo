@@ -1,4 +1,5 @@
 import styles from "./TextareaInputBetterA11y.module.css";
+import ErrorMessageBetterA11y from "./ErrorMessageBetterA11y";
 import { useEffect, useState } from "react";
 
 export default function TextareaInputBetterA11y({
@@ -9,6 +10,7 @@ export default function TextareaInputBetterA11y({
   error,
   helperText,
   maxLength,
+  inputRef,
 }) {
   const helperId = helperText ? `${id}-helper` : "";
   const errorId = error ? `${id}-error` : "";
@@ -27,10 +29,11 @@ export default function TextareaInputBetterA11y({
       <label htmlFor={id}>{label}</label>
       <textarea
         id={id}
+        ref={inputRef}
         rows={2}
         value={value}
         onChange={onChange}
-        aria-describedby={`${helperId} ${errorId}`}
+        aria-describedby={[helperId, errorId].filter(Boolean).join(" ") || undefined}
         aria-invalid={!!error}
         maxLength={maxLength}
       />
@@ -42,11 +45,13 @@ export default function TextareaInputBetterA11y({
       {/* Screen-reader-only counter with a delay */}
       <div
         id={helperId}
-        aria-live="pollite"
+        aria-live="polite"
         className={styles.hiddenHelperText}
       >
         {delayedHelperText}
       </div>
+
+      <ErrorMessageBetterA11y error={error} id={errorId} />
     </div>
   );
 }
