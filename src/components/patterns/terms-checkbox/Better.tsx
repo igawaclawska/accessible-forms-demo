@@ -3,10 +3,9 @@ import { Link } from "react-router-dom";
 import styles from "./Better.module.css";
 import ErrorMessage from "../../ui/ErrorMessage";
 
-export default function CheckboxWithLabelBetterA11y({
+export default function TermsCheckboxBetter({
   accepted,
   onChange,
-  onBlur,
   error,
   required,
   id = "terms",
@@ -24,7 +23,6 @@ export default function CheckboxWithLabelBetterA11y({
           checked={accepted}
           required={required}
           onChange={onChange}
-          onBlur={onBlur}
           aria-invalid={!!error}
           aria-describedby={errorId}
         />

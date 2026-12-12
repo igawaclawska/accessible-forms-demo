@@ -2,7 +2,7 @@ import type { TextInputProps } from "../types";
 import PoorErrorMessage from "../../ui/PoorErrorMessage";
 import styles from "./Poor.module.css";
 
-export default function TextInputPoorA11y({
+export default function TextInputPoor({
   id,
   type,
   label,

@@ -3,7 +3,7 @@ import styles from "./Better.module.css";
 import ErrorMessage from "../../ui/ErrorMessage";
 import { useEffect, useState } from "react";
 
-export default function TextareaInputBetterA11y({
+export default function TextareaCounterBetter({
   id,
   label,
   value,

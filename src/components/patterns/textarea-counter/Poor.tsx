@@ -2,7 +2,7 @@ import type { TextareaCounterProps } from "../types";
 import PoorErrorMessage from "../../ui/PoorErrorMessage";
 import styles from "./Poor.module.css";
 
-export default function TextareaInputPoorA11y({
+export default function TextareaCounterPoor({
   id,
   label,
   name,

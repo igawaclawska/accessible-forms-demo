@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import styles from "./Poor.module.css";
 import PoorErrorMessage from "../../ui/PoorErrorMessage";
 
-export default function CheckboxWithLabelPoorA11y({
+export default function TermsCheckboxPoor({
   accepted,
   onChange,
   name,

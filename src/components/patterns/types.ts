@@ -1,4 +1,4 @@
-import type { ChangeEvent, FocusEventHandler, RefObject } from "react";
+import type { RefObject } from "react";
 import type { ValueEvent } from "../../form/useForm";
 import type { Option } from "../../form/fields";
 
@@ -10,7 +10,6 @@ interface FieldBase {
   label: string;
   error?: string;
   required?: boolean;
-  onBlur?: FocusEventHandler;
 }
 
 export interface TextInputProps extends FieldBase {
@@ -56,8 +55,7 @@ export interface TermsCheckboxProps {
   id?: string;
   name?: string;
   accepted: boolean;
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  onBlur?: FocusEventHandler;
+  onChange: (e: ValueEvent) => void;
   error?: string;
   required?: boolean;
   inputRef?: RefObject<HTMLInputElement | null>;

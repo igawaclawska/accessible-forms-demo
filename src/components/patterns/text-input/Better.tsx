@@ -3,7 +3,7 @@ import ErrorMessage from "../../ui/ErrorMessage";
 import styles from "./Better.module.css";
 import HelperText from "../../ui/HelperText";
 
-export default function TextInputBetterA11y({
+export default function TextInputBetter({
   id,
   label,
   type = "text",
@@ -11,7 +11,6 @@ export default function TextInputBetterA11y({
   required,
   value,
   onChange,
-  onBlur,
   error,
   helperText,
   inputRef,
@@ -33,7 +32,6 @@ export default function TextInputBetterA11y({
         required={required}
         value={value}
         onChange={onChange}
-        onBlur={onBlur}
         aria-invalid={!!error}
         aria-describedby={[helperId, errorId].filter(Boolean).join(" ") || undefined}
       />

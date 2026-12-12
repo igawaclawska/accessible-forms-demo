@@ -59,11 +59,6 @@ export default function useForm(initialValues: FormValues) {
       e.target.value.slice(0, COMMENTS_MAX_LENGTH)
     );
 
-  const handleBlur = (field: FieldName) => () => {
-    setVisitedFields((prev) => ({ ...prev, [field]: true }));
-    setErrors((prev) => ({ ...prev, [field]: validate(formData)[field] }));
-  };
-
   const handleSubmit =
     (onSuccess: (data: FormValues) => void) => (e: FormEvent) => {
       e.preventDefault();
@@ -85,7 +80,6 @@ export default function useForm(initialValues: FormValues) {
     handleChange,
     handleMultipleChoice,
     handleAdditionalCommentsChange,
-    handleBlur,
     handleSubmit,
   };
 }

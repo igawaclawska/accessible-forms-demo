@@ -2,7 +2,7 @@ import type { PasswordProps } from "../types";
 import PoorErrorMessage from "../../ui/PoorErrorMessage";
 import styles from "./Poor.module.css";
 
-export default function PasswordInputPoorA11y({
+export default function PasswordPoor({
   id,
   label,
   name,

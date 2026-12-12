@@ -3,16 +3,15 @@ import { useState } from "react";
 import ErrorMessage from "../../ui/ErrorMessage";
 import styles from "./Better.module.css";
 import HelperText from "../../ui/HelperText";
-import EyeIcon from "../../ui/EyeIcon";
+import EyeIcon from "./EyeIcon";
 
-export default function PasswordInputBetterA11y({
+export default function PasswordBetter({
   id,
   label,
   autoComplete,
   required,
   value,
   onChange,
-  onBlur,
   error,
   helperText,
   inputRef,
@@ -37,7 +36,6 @@ export default function PasswordInputBetterA11y({
           required={required}
           value={value}
           onChange={onChange}
-          onBlur={onBlur}
           aria-invalid={!!error}
           aria-describedby={[helperId, errorId].filter(Boolean).join(" ") || undefined}
         />

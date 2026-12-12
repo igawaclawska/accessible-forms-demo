@@ -2,12 +2,11 @@ import type { RadioGroupProps } from "../types";
 import ErrorMessage from "../../ui/ErrorMessage";
 import styles from "./Better.module.css";
 
-export default function RadioGroupBetterA11y({
+export default function RadioGroupBetter({
   label,
   options,
   selected,
   onChange,
-  onBlur,
   error,
   name,
   required,
@@ -37,7 +36,6 @@ export default function RadioGroupBetterA11y({
               checked={selected === option.value}
               required={required}
               onChange={onChange}
-              onBlur={onBlur}
               className={styles.styledInput}
               aria-invalid={!!error}
             />

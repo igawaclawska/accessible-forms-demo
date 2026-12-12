@@ -23,6 +23,7 @@ import {
   COMMENTS_MAX_LENGTH,
   interestOptions,
   teamSizeOptions,
+  type FormValues,
 } from "../form/fields";
 
 const VARIANTS = {
@@ -48,7 +49,7 @@ const VARIANTS = {
   },
 };
 
-const INITIAL_VALUES = {
+const INITIAL_VALUES: FormValues = {
   email: "",
   password: "",
   accepted: false,
@@ -57,11 +58,11 @@ const INITIAL_VALUES = {
   additionalComments: "",
 };
 
+export type Variant = keyof typeof VARIANTS;
+
 // One form, rendered with either the poor or the better version of each
 // pattern. Both share the same state and validation, so the only difference
 // a user meets is the markup of the patterns themselves.
-export type Variant = keyof typeof VARIANTS;
-
 export default function FormPage({ variant }: { variant: Variant }) {
   const isBetter = variant === "better";
   const {
@@ -99,9 +100,9 @@ export default function FormPage({ variant }: { variant: Variant }) {
 
   // Only the better patterns get required markers and focus refs.
   const required = isBetter || undefined;
-  const ref = <T,>(fieldRef: T) => (isBetter ? fieldRef : undefined);
+  const betterOnly = <T,>(fieldRef: T) => (isBetter ? fieldRef : undefined);
 
-  const commentsLength = formData.additionalComments?.length || 0;
+  const commentsLength = formData.additionalComments.length;
 
   return (
     <>
@@ -127,7 +128,7 @@ export default function FormPage({ variant }: { variant: Variant }) {
               type="email"
               autoComplete={isBetter ? "email" : undefined}
               required={required}
-              inputRef={ref(fieldRefs[FIELD.EMAIL])}
+              inputRef={betterOnly(fieldRefs[FIELD.EMAIL])}
               value={formData.email}
               onChange={handleChange(FIELD.EMAIL)}
               error={errors.email}
@@ -140,7 +141,7 @@ export default function FormPage({ variant }: { variant: Variant }) {
               name="password"
               autoComplete={isBetter ? "new-password" : undefined}
               required={required}
-              inputRef={ref(fieldRefs[FIELD.PASSWORD])}
+              inputRef={betterOnly(fieldRefs[FIELD.PASSWORD])}
               value={formData.password}
               onChange={handleChange(FIELD.PASSWORD)}
               error={errors.password}
@@ -155,7 +156,7 @@ export default function FormPage({ variant }: { variant: Variant }) {
               onChange={handleMultipleChoice}
               error={errors.interests}
               required={required}
-              inputRef={ref(fieldRefs[FIELD.INTERESTS])}
+              inputRef={betterOnly(fieldRefs[FIELD.INTERESTS])}
             />
 
             <RadioGroup
@@ -166,7 +167,7 @@ export default function FormPage({ variant }: { variant: Variant }) {
               onChange={handleChange(FIELD.TEAM_SIZE)}
               error={errors.teamSize}
               required={required}
-              inputRef={ref(fieldRefs[FIELD.TEAM_SIZE])}
+              inputRef={betterOnly(fieldRefs[FIELD.TEAM_SIZE])}
             />
 
             <TextareaCounter
@@ -184,7 +185,7 @@ export default function FormPage({ variant }: { variant: Variant }) {
                   : `Optional. Max ${COMMENTS_MAX_LENGTH} characters.`
               }
               maxLength={COMMENTS_MAX_LENGTH}
-              inputRef={ref(fieldRefs[FIELD.ADDITIONAL_COMMENTS])}
+              inputRef={betterOnly(fieldRefs[FIELD.ADDITIONAL_COMMENTS])}
             />
 
             <TermsCheckbox
@@ -192,7 +193,7 @@ export default function FormPage({ variant }: { variant: Variant }) {
               onChange={handleChange(FIELD.ACCEPTED)}
               error={errors.accepted}
               required={required}
-              inputRef={ref(fieldRefs[FIELD.ACCEPTED])}
+              inputRef={betterOnly(fieldRefs[FIELD.ACCEPTED])}
               id="terms"
               name="terms"
             />

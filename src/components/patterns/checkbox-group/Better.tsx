@@ -2,13 +2,12 @@ import type { CheckboxGroupProps } from "../types";
 import styles from "./Better.module.css";
 import ErrorMessage from "../../ui/ErrorMessage";
 
-export default function CheckboxGroupBetterA11y({
+export default function CheckboxGroupBetter({
   label,
   name,
   options,
   selected,
   onChange,
-  onBlur,
   error,
   required,
   inputRef,
@@ -39,7 +38,6 @@ export default function CheckboxGroupBetterA11y({
             value={option.value}
             checked={selected.includes(option.value)}
             onChange={() => onChange(option.value)}
-            onBlur={onBlur}
             className={styles.hiddenInput}
             aria-invalid={!!error}
           />

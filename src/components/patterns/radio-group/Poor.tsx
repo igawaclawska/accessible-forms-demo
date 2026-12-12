@@ -2,7 +2,7 @@ import type { RadioGroupProps } from "../types";
 import PoorErrorMessage from "../../ui/PoorErrorMessage";
 import styles from "./Poor.module.css";
 
-export default function RadioGroupPoorA11y({
+export default function RadioGroupPoor({
   label,
   options,
   selected,
