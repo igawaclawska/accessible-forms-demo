@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "./CheckboxWithLabelPoorA11y.module.css";
 import ErrorMessagePoorA11y from "./ErrorMessagePoorA11y";
 
@@ -22,14 +23,14 @@ export default function CheckboxWithLabelPoorA11y({
         />
         <label>
           I agree to the{" "}
-          <a
-            href="/terms"
+          <Link
+            to="/terms"
             target="_blank"
             rel="noopener noreferrer"
             className={styles.termsLink}
           >
             terms and conditions
-          </a>
+          </Link>
         </label>
       </div>
       <ErrorMessagePoorA11y error={error} />
