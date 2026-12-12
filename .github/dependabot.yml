@@ -1,0 +1,26 @@
+# Weekly grouped updates. The cooldown matches pnpm's minimumReleaseAge, so
+# Dependabot doesn't propose versions pnpm would refuse to install.
+# Security updates are not delayed by the cooldown.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      dependencies:
+        patterns: ["*"]
+    target-branch: develop
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ["*"]
+    target-branch: develop
