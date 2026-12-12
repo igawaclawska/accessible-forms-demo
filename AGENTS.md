@@ -4,12 +4,20 @@ A React and TypeScript demo that shows each form pattern twice: a poor version t
 
 ## Commands
 
-- `npm run dev` starts the dev server.
-- `npm run lint` runs ESLint.
-- `npm run build` typechecks with `tsc`, then builds with Vite.
-- `npm run deploy` builds and publishes `dist/` to the `deploy` branch, which GitHub Pages serves. Only run it from `main`, and only when asked.
+The project uses pnpm, pinned in `package.json`. Don't use npm or yarn.
 
-Run lint and build before every PR. The CI workflow in `.github/workflows/ci.yml` does the same, but GitHub Actions doesn't start runs for this repo yet, so don't rely on it.
+- `pnpm install` installs dependencies. `pnpm-workspace.yaml` holds the supply chain rules: a new version must be public for 3 days, and only allowed packages may run install scripts. Don't loosen them to get an install through.
+- `pnpm dev` starts the dev server.
+- `pnpm lint` runs ESLint.
+- `pnpm test` runs the Vitest tests once. `pnpm test:watch` reruns them on change.
+- `pnpm build` typechecks with `tsc`, then builds with Vite.
+- `pnpm run deploy` builds and publishes `dist/` to the `deploy` branch, which GitHub Pages serves. Only run it from `main`, and only when asked.
+
+Run lint, test and build before every PR. The CI workflow in `.github/workflows/ci.yml` does the same, but GitHub Actions doesn't start runs on push or PR for this repo yet. Start it by hand with `gh workflow run CI --ref <branch>`.
+
+## Tests
+
+Tests sit next to the code they cover, as `*.test.ts(x)`, and run in jsdom. `pages/FormPage.test.tsx` renders both forms and checks them with axe-core and Testing Library. Its poor form tests fail if a poor version gets fixed, so keep them. jsdom has no layout, so color contrast and real focus rings need a browser.
 
 ## Structure
 
@@ -24,6 +32,7 @@ src/
                        useForm.ts, useFocusFirstError.ts
   pages/               FormPage (variant "poor" | "better"), SuccessPage, TermsPage
   styles/              tokens.css (colors and the focus ring), index.css
+  test/                setup.ts for Vitest
 ```
 
 ## Architecture rules
@@ -59,4 +68,4 @@ Changes that only restructure code must not change what users see. Compare both 
 
 ## Branches
 
-Work on a branch per phase or feature, and open a PR into `develop`. Releases go from `develop` to `main` by PR, then `npm run deploy`.
+Work on a branch per phase or feature, and open a PR into `develop`. Releases go from `develop` to `main` by PR, merged with "Create a merge commit", never squash, so the two branches keep a shared history. Then `pnpm run deploy`. Plain `pnpm deploy` is a different, built-in pnpm command.

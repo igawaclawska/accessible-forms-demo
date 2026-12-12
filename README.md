@@ -7,13 +7,13 @@ This project is a simple example showing how to make forms more accessible using
 1. Install everything you need:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 2. Start the app:
 
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
    Then open [http://localhost:5173](http://localhost:5173) in your browser.

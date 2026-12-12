@@ -1,0 +1,17 @@
+# Supply chain settings. See ROADMAP.md, phase 3.
+
+# Only these packages may run install scripts. Others fail the install.
+allowBuilds:
+  esbuild: true
+strictDepBuilds: true
+
+# Don't install a version until it has been public for 3 days (in minutes),
+# so a malicious release has time to be caught and pulled first.
+minimumReleaseAge: 4320
+
+# Dependencies of dependencies must come from the registry, not git or URLs.
+blockExoticSubdeps: true
+
+# Fail if a package's publish trust drops, for example from trusted
+# publishing to a plain token, which often signals a hijacked account.
+trustPolicy: no-downgrade
