@@ -10,10 +10,3 @@ export const interestOptions = [
   { value: "music", label: "Music" },
 ];
 
-export const jobTitleOptions = [
-  { value: "", label: "Please select your job title" },
-  { value: "developer", label: "Developer" },
-  { value: "designer", label: "Designer" },
-  { value: "manager", label: "Manager" },
-  { value: "qa", label: "QA Engineer" },
-];

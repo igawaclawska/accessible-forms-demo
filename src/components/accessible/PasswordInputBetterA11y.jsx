@@ -2,7 +2,7 @@ import { useState } from "react";
 import ErrorMessageBetterA11y from "./ErrorMessageBetterA11y";
 import styles from "./PasswordInputBetterA11y.module.css";
 import HelperTextBetterA11y from "./HelperTextBetterA11y";
-import EyeIcon from "./icons/EyeIcon";
+import EyeIcon from "../icons/EyeIcon";
 
 export default function PasswordInputBetterA11y({
   id,

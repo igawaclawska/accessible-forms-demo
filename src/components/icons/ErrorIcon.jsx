@@ -1,7 +1,7 @@
-const ErrorIcon = ({ color = "red", size = "16px" }) => {
+const ErrorIcon = ({ color = "red", size = "16px", ...props }) => {
   return (
     <svg
-      aria-hidden={true}
+      {...props}
       xmlns="http://www.w3.org/2000/svg"
       height={size}
       min-height={size}

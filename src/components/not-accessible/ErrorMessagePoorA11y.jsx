@@ -1,4 +1,4 @@
-import ErrorIcon from "./icons/ErrorIcon";
+import ErrorIcon from "../icons/ErrorIcon";
 import styles from "./ErrorMessagePoorA11y.module.css";
 
 export default function ErrorMessagePoorA11y({ error }) {

@@ -1,4 +1,4 @@
-import ErrorIcon from "./icons/ErrorIcon";
+import ErrorIcon from "../icons/ErrorIcon";
 import styles from "./ErrorMessageBetterA11y.module.css";
 
 export default function ErrorMessageBetterA11y({ error, id }) {
@@ -6,7 +6,7 @@ export default function ErrorMessageBetterA11y({ error, id }) {
   return (
     <div className={styles.errorMsg} id={id} aria-live="polite">
       <span className={styles.errorSpan} aria-hidden="true">
-        <ErrorIcon />
+        <ErrorIcon aria-hidden={true} />
       </span>
       {error}
     </div>
