@@ -21,6 +21,24 @@ export default defineConfig([
     },
   },
   {
+    // Imports point one way: patterns may use ui and form, never the reverse.
+    files: ['src/components/ui/**', 'src/form/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/patterns', '**/patterns/**'],
+              message:
+                'Shared code (components/ui, form) must not import from components/patterns. Move the shared piece into ui or form instead.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.js'],
     extends: [js.configs.recommended],
     languageOptions: {
