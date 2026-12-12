@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import styles from "./FormAccessibilityPage.module.css";
+import Header from "../app/Header";
+import Footer from "../app/Footer";
+import styles from "./FormPage.module.css";
 
 export default function TermsPage() {
   return (

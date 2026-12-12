@@ -1,8 +1,8 @@
 import { useState } from "react";
-import ErrorMessageBetterA11y from "./ErrorMessageBetterA11y";
-import styles from "./PasswordInputBetterA11y.module.css";
-import HelperTextBetterA11y from "./HelperTextBetterA11y";
-import EyeIcon from "../icons/EyeIcon";
+import ErrorMessage from "../../ui/ErrorMessage";
+import styles from "./Better.module.css";
+import HelperText from "../../ui/HelperText";
+import EyeIcon from "../../ui/EyeIcon";
 
 export default function PasswordInputBetterA11y({
   id,
@@ -51,8 +51,8 @@ export default function PasswordInputBetterA11y({
           <EyeIcon isOpen={showPassword} />
         </button>
       </div>
-      <HelperTextBetterA11y id={helperId} helperText={helperText} />
-      <ErrorMessageBetterA11y error={error} id={errorId} />
+      <HelperText id={helperId} helperText={helperText} />
+      <ErrorMessage error={error} id={errorId} />
     </div>
   );
 }

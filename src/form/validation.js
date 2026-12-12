@@ -1,4 +1,4 @@
-import { COMMENTS_MAX_LENGTH } from "../constants/formFields";
+import { COMMENTS_MAX_LENGTH } from "./fields";
 
 export const validate = (values) => {
   const errors = {};

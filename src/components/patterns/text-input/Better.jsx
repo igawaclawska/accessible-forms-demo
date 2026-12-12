@@ -1,6 +1,6 @@
-import ErrorMessageBetterA11y from "./ErrorMessageBetterA11y";
-import styles from "./TextInputBetterA11y.module.css";
-import HelperTextBetterA11y from "./HelperTextBetterA11y";
+import ErrorMessage from "../../ui/ErrorMessage";
+import styles from "./Better.module.css";
+import HelperText from "../../ui/HelperText";
 
 export default function TextInputBetterA11y({
   id,
@@ -36,8 +36,8 @@ export default function TextInputBetterA11y({
         aria-invalid={!!error}
         aria-describedby={[helperId, errorId].filter(Boolean).join(" ") || undefined}
       />
-      <HelperTextBetterA11y id={helperId} helperText={helperText} />
-      <ErrorMessageBetterA11y error={error} id={errorId} />
+      <HelperText id={helperId} helperText={helperText} />
+      <ErrorMessage error={error} id={errorId} />
     </div>
   );
 }

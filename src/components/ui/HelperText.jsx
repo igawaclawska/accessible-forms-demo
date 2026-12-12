@@ -1,6 +1,6 @@
-import styles from "./HelperTextBetterA11y.module.css";
+import styles from "./HelperText.module.css";
 
-export default function HelperTextBetterA11y({ id, helperText }) {
+export default function HelperText({ id, helperText }) {
   if (!helperText) return null;
   return (
     <p id={id} className={styles.helperText}>

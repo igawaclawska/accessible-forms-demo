@@ -1,28 +1,29 @@
-import ErrorMessagePoorA11y from "./ErrorMessagePoorA11y";
-import styles from "./TextInputPoorA11y.module.css";
+import PoorErrorMessage from "../../ui/PoorErrorMessage";
+import styles from "./Poor.module.css";
 
-export default function TextInputPoorA11y({
+export default function TextareaInputPoorA11y({
   id,
-  type,
   label,
   name,
   value,
   onChange,
   error,
   helperText,
+  maxLength,
 }) {
   return (
     <div className={styles.inputContainer}>
       <label>{label}</label>
-      <input
+      <textarea
         id={id}
-        type={type}
         name={name}
+        rows={2}
         value={value}
         onChange={onChange}
+        maxLength={maxLength}
         placeholder={helperText}
       />
-      <ErrorMessagePoorA11y error={error} />
+      <PoorErrorMessage error={error} />
     </div>
   );
 }

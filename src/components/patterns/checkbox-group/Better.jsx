@@ -1,5 +1,5 @@
-import styles from "./CheckboxGroupBetterA11y.module.css";
-import ErrorMessageBetterA11y from "./ErrorMessageBetterA11y";
+import styles from "./Better.module.css";
+import ErrorMessage from "../../ui/ErrorMessage";
 
 export default function CheckboxGroupBetterA11y({
   label,
@@ -50,7 +50,7 @@ export default function CheckboxGroupBetterA11y({
           </label>
         </div>
       ))}
-      <ErrorMessageBetterA11y error={error} id={errorId} />
+      <ErrorMessage error={error} id={errorId} />
     </fieldset>
   );
 }

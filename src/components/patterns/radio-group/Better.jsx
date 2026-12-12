@@ -1,5 +1,5 @@
-import ErrorMessageBetterA11y from "./ErrorMessageBetterA11y";
-import styles from "./RadioGroupBetterA11y.module.css";
+import ErrorMessage from "../../ui/ErrorMessage";
+import styles from "./Better.module.css";
 
 export default function RadioGroupBetterA11y({
   label,
@@ -46,7 +46,7 @@ export default function RadioGroupBetterA11y({
           </div>
         );
       })}
-      <ErrorMessageBetterA11y error={error} id={errorId} />
+      <ErrorMessage error={error} id={errorId} />
     </fieldset>
   );
 }

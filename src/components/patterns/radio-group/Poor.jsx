@@ -1,5 +1,5 @@
-import ErrorMessagePoorA11y from "./ErrorMessagePoorA11y";
-import styles from "./RadioGroupPoorA11y.module.css";
+import PoorErrorMessage from "../../ui/PoorErrorMessage";
+import styles from "./Poor.module.css";
 
 export default function RadioGroupPoorA11y({
   label,
@@ -45,7 +45,7 @@ export default function RadioGroupPoorA11y({
         );
       })}
 
-      <ErrorMessagePoorA11y error={error} />
+      <PoorErrorMessage error={error} />
     </div>
   );
 }

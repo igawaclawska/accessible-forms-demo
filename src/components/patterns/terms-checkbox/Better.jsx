@@ -1,27 +1,33 @@
 import { Link } from "react-router-dom";
-import styles from "./CheckboxWithLabelPoorA11y.module.css";
-import ErrorMessagePoorA11y from "./ErrorMessagePoorA11y";
+import styles from "./Better.module.css";
+import ErrorMessage from "../../ui/ErrorMessage";
 
-export default function CheckboxWithLabelPoorA11y({
+export default function CheckboxWithLabelBetterA11y({
   accepted,
   onChange,
-  name,
+  onBlur,
   error,
+  required,
   id = "terms",
   inputRef,
 }) {
+  const errorId = error ? `${id}-error` : undefined;
+
   return (
     <div className={styles.inputContainer}>
       <div className={styles.checkboxContainer}>
         <input
           ref={inputRef}
           id={id}
-          name={name}
           type="checkbox"
           checked={accepted}
+          required={required}
           onChange={onChange}
+          onBlur={onBlur}
+          aria-invalid={!!error}
+          aria-describedby={errorId}
         />
-        <label>
+        <label htmlFor={id}>
           I agree to the{" "}
           <Link
             to="/terms"
@@ -30,10 +36,12 @@ export default function CheckboxWithLabelPoorA11y({
             className={styles.termsLink}
           >
             terms and conditions
+            <span className="visually-hidden"> (opens in a new tab)</span>
           </Link>
+          {required && <span aria-hidden="true"> *</span>}
         </label>
       </div>
-      <ErrorMessagePoorA11y error={error} />
+      <ErrorMessage error={error} id={errorId} />
     </div>
   );
 }

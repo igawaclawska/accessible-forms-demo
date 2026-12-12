@@ -1,5 +1,5 @@
-import styles from "./TextareaInputBetterA11y.module.css";
-import ErrorMessageBetterA11y from "./ErrorMessageBetterA11y";
+import styles from "./Better.module.css";
+import ErrorMessage from "../../ui/ErrorMessage";
 import { useEffect, useState } from "react";
 
 export default function TextareaInputBetterA11y({
@@ -51,7 +51,7 @@ export default function TextareaInputBetterA11y({
         {delayedHelperText}
       </div>
 
-      <ErrorMessageBetterA11y error={error} id={errorId} />
+      <ErrorMessage error={error} id={errorId} />
     </div>
   );
 }

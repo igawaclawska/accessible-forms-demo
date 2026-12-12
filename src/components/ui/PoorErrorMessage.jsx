@@ -1,7 +1,7 @@
-import ErrorIcon from "../icons/ErrorIcon";
-import styles from "./ErrorMessagePoorA11y.module.css";
+import ErrorIcon from "./ErrorIcon";
+import styles from "./PoorErrorMessage.module.css";
 
-export default function ErrorMessagePoorA11y({ error }) {
+export default function PoorErrorMessage({ error }) {
   if (!error) return null;
   return (
     <div className={styles.errorMsg}>

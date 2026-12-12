@@ -1,5 +1,5 @@
-import styles from "./CheckboxGroupPoorA11y.module.css";
-import ErrorMessagePoorA11y from "./ErrorMessagePoorA11y";
+import styles from "./Poor.module.css";
+import PoorErrorMessage from "../../ui/PoorErrorMessage";
 
 export default function CheckboxGroupPoorA11y({
   label,
@@ -32,7 +32,7 @@ export default function CheckboxGroupPoorA11y({
         );
       })}
 
-      <ErrorMessagePoorA11y error={error} />
+      <PoorErrorMessage error={error} />
     </div>
   );
 }
