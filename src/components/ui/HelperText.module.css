@@ -1,0 +1,7 @@
+.helperText {
+  font-size: 0.95em;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  margin-bottom: 0;
+  line-height: 130%;
+}
