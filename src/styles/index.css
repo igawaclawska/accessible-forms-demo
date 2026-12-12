@@ -1,25 +1,12 @@
 :root {
-  /* --primary-color-bright: hsl(14, 87%, 89%); */
-  --primary-color-bright: hsl(0, 0%, 100%);
-  --primary-color: hsl(15, 85%, 61%);
-  --primary-color-dark: hsl(18, 85%, 51%);
-  /* --background-color: hsl(0, 0%, 98%); */
-  --background-color: hsl(0, 0%, 100%);
-  --text-color: hsl(0, 0%, 15%);
-  --max-width: 75rem;
-  --padding-md: 4rem;
-  --padding-sm: 2rem;
-}
-
-:root {
   font-family: "Lato", system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   width: 100%;
 
   /* color-scheme: light dark; */
-  color: var(--text-color);
-  background-color: var(--background-color);
+  color: var(--color-text);
+  background-color: var(--color-background);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;

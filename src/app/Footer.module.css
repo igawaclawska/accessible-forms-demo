@@ -1,6 +1,6 @@
 .footer {
-  background: #23272f;
-  color: #fff;
+  background: var(--color-chrome);
+  color: var(--color-chrome-text);
   padding: 2rem 1rem 1rem 1rem;
   margin-top: 3rem;
 }
@@ -27,7 +27,7 @@
 }
 
 .footerLink {
-  color: #fff;
+  color: var(--color-chrome-text);
   text-decoration: none;
   font-size: 1rem;
   transition: color 0.2s;
@@ -35,7 +35,7 @@
 
 .footerLink:hover,
 .footerLink:focus {
-  color: #ffd700;
+  color: var(--color-footer-link-hover);
   text-decoration: underline;
 }
 

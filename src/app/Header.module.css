@@ -4,10 +4,10 @@ header {
 }
 
 .header {
-  background: #23272f;
-  color: #fff;
+  background: var(--color-chrome);
+  color: var(--color-chrome-text);
   padding: 1.2rem 1rem 1rem 1rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-chrome);
 }
 
 .headerContent {
@@ -40,7 +40,7 @@ header {
 }
 
 .headerLink {
-  color: #fff;
+  color: var(--color-chrome-text);
   text-decoration: none;
   font-size: 1rem;
   transition: color 0.2s;
@@ -48,7 +48,7 @@ header {
 
 .headerLink:hover,
 .headerLink:focus {
-  color: #e0e0e0;
+  color: var(--color-chrome-link-hover);
 }
 
 .active {

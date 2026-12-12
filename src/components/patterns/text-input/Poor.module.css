@@ -4,7 +4,7 @@
 
 .helperText {
   font-size: 0.95em;
-  color: #555;
+  color: var(--color-text-muted);
   margin-top: 4px;
   margin-bottom: 0;
 }
