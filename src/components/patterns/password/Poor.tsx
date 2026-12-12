@@ -1,7 +1,8 @@
+import type { PasswordProps } from "../types";
 import PoorErrorMessage from "../../ui/PoorErrorMessage";
 import styles from "./Poor.module.css";
 
-export default function TextareaInputPoorA11y({
+export default function PasswordInputPoorA11y({
   id,
   label,
   name,
@@ -9,18 +10,19 @@ export default function TextareaInputPoorA11y({
   onChange,
   error,
   helperText,
-  maxLength,
-}) {
+  inputRef,
+}: PasswordProps) {
   return (
     <div className={styles.inputContainer}>
       <label>{label}</label>
-      <textarea
+
+      <input
+        ref={inputRef}
         id={id}
+        type="password"
         name={name}
-        rows={2}
         value={value}
         onChange={onChange}
-        maxLength={maxLength}
         placeholder={helperText}
       />
       <PoorErrorMessage error={error} />

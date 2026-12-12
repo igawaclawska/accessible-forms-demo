@@ -1,13 +1,19 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
+import type { FieldName, FormErrors } from "./fields";
+
+type ElementRef = RefObject<HTMLElement | null>;
+
+// A field's ref, or one ref per option for checkbox and radio groups.
+export type FieldRefs = Partial<Record<FieldName, ElementRef | ElementRef[]>>;
 
 // After each submit, moves focus to the first field with an error, so a
 // screen reader announces that field's label, invalid state and error text.
 // It runs after render, once aria-invalid and the error message are in place.
-export default function useFocusFirstErrorField(
-  errors,
-  refs,
-  fieldOrder,
-  submitCount
+export default function useFocusFirstError(
+  errors: FormErrors,
+  refs: FieldRefs,
+  fieldOrder: FieldName[],
+  submitCount: number
 ) {
   const handledSubmit = useRef(0);
 

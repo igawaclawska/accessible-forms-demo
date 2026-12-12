@@ -60,7 +60,9 @@ const INITIAL_VALUES = {
 // One form, rendered with either the poor or the better version of each
 // pattern. Both share the same state and validation, so the only difference
 // a user meets is the markup of the patterns themselves.
-export default function FormPage({ variant }) {
+export type Variant = keyof typeof VARIANTS;
+
+export default function FormPage({ variant }: { variant: Variant }) {
   const isBetter = variant === "better";
   const {
     title,
@@ -75,12 +77,12 @@ export default function FormPage({ variant }) {
 
   const navigate = useNavigate();
   const fieldRefs = useRef({
-    [FIELD.EMAIL]: createRef(),
-    [FIELD.PASSWORD]: createRef(),
-    [FIELD.INTERESTS]: interestOptions.map(() => createRef()),
-    [FIELD.TEAM_SIZE]: teamSizeOptions.map(() => createRef()),
-    [FIELD.ADDITIONAL_COMMENTS]: createRef(),
-    [FIELD.ACCEPTED]: createRef(),
+    [FIELD.EMAIL]: createRef<HTMLInputElement>(),
+    [FIELD.PASSWORD]: createRef<HTMLInputElement>(),
+    [FIELD.INTERESTS]: interestOptions.map(() => createRef<HTMLInputElement>()),
+    [FIELD.TEAM_SIZE]: teamSizeOptions.map(() => createRef<HTMLInputElement>()),
+    [FIELD.ADDITIONAL_COMMENTS]: createRef<HTMLTextAreaElement>(),
+    [FIELD.ACCEPTED]: createRef<HTMLInputElement>(),
   }).current;
   const {
     formData,
@@ -95,9 +97,9 @@ export default function FormPage({ variant }) {
   // The poor variant never attaches the refs, so focus stays where it was.
   useFocusFirstError(errors, fieldRefs, FIELD_ORDER, submitCount);
 
-  // Props only the better patterns get: required markers and focus refs.
-  const better = (field) =>
-    isBetter ? { required: true, inputRef: fieldRefs[field] } : {};
+  // Only the better patterns get required markers and focus refs.
+  const required = isBetter || undefined;
+  const ref = <T,>(fieldRef: T) => (isBetter ? fieldRef : undefined);
 
   const commentsLength = formData.additionalComments?.length || 0;
 
@@ -124,7 +126,8 @@ export default function FormPage({ variant }) {
               name="email"
               type="email"
               autoComplete={isBetter ? "email" : undefined}
-              {...better(FIELD.EMAIL)}
+              required={required}
+              inputRef={ref(fieldRefs[FIELD.EMAIL])}
               value={formData.email}
               onChange={handleChange(FIELD.EMAIL)}
               error={errors.email}
@@ -136,7 +139,8 @@ export default function FormPage({ variant }) {
               label="Password"
               name="password"
               autoComplete={isBetter ? "new-password" : undefined}
-              {...better(FIELD.PASSWORD)}
+              required={required}
+              inputRef={ref(fieldRefs[FIELD.PASSWORD])}
               value={formData.password}
               onChange={handleChange(FIELD.PASSWORD)}
               error={errors.password}
@@ -150,7 +154,8 @@ export default function FormPage({ variant }) {
               selected={formData.interests}
               onChange={handleMultipleChoice}
               error={errors.interests}
-              {...better(FIELD.INTERESTS)}
+              required={required}
+              inputRef={ref(fieldRefs[FIELD.INTERESTS])}
             />
 
             <RadioGroup
@@ -160,7 +165,8 @@ export default function FormPage({ variant }) {
               selected={formData.teamSize}
               onChange={handleChange(FIELD.TEAM_SIZE)}
               error={errors.teamSize}
-              {...better(FIELD.TEAM_SIZE)}
+              required={required}
+              inputRef={ref(fieldRefs[FIELD.TEAM_SIZE])}
             />
 
             <TextareaCounter
@@ -178,14 +184,15 @@ export default function FormPage({ variant }) {
                   : `Optional. Max ${COMMENTS_MAX_LENGTH} characters.`
               }
               maxLength={COMMENTS_MAX_LENGTH}
-              inputRef={isBetter ? fieldRefs[FIELD.ADDITIONAL_COMMENTS] : undefined}
+              inputRef={ref(fieldRefs[FIELD.ADDITIONAL_COMMENTS])}
             />
 
             <TermsCheckbox
               accepted={formData.accepted}
               onChange={handleChange(FIELD.ACCEPTED)}
               error={errors.accepted}
-              {...better(FIELD.ACCEPTED)}
+              required={required}
+              inputRef={ref(fieldRefs[FIELD.ACCEPTED])}
               id="terms"
               name="terms"
             />

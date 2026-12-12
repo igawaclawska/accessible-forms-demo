@@ -1,3 +1,4 @@
+import type { RadioGroupProps } from "../types";
 import ErrorMessage from "../../ui/ErrorMessage";
 import styles from "./Better.module.css";
 
@@ -11,7 +12,7 @@ export default function RadioGroupBetterA11y({
   name,
   required,
   inputRef,
-}) {
+}: RadioGroupProps) {
   const groupName = name || label.replace(/\s/g, "").toLowerCase();
   const errorId = error ? `${groupName}-error` : undefined;
 

@@ -1,3 +1,4 @@
+import type { CheckboxGroupProps } from "../types";
 import styles from "./Better.module.css";
 import ErrorMessage from "../../ui/ErrorMessage";
 
@@ -11,7 +12,7 @@ export default function CheckboxGroupBetterA11y({
   error,
   required,
   inputRef,
-}) {
+}: CheckboxGroupProps) {
   const groupName = name || label.replace(/\s/g, "").toLowerCase();
   const errorId = error ? `${groupName}-error` : undefined;
 

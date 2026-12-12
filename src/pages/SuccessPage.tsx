@@ -4,7 +4,7 @@ import styles from "./FormPage.module.css";
 import { useEffect, useRef } from "react";
 
 export default function SuccessPage() {
-  const headingRef = useRef(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   // The route changes without a page load, so move focus to the new heading
   // to tell keyboard and screen reader users where they are.

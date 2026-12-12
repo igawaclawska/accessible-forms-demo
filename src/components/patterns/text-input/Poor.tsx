@@ -1,24 +1,23 @@
+import type { TextInputProps } from "../types";
 import PoorErrorMessage from "../../ui/PoorErrorMessage";
 import styles from "./Poor.module.css";
 
-export default function PasswordInputPoorA11y({
+export default function TextInputPoorA11y({
   id,
+  type,
   label,
   name,
   value,
   onChange,
   error,
   helperText,
-  inputRef,
-}) {
+}: TextInputProps) {
   return (
     <div className={styles.inputContainer}>
       <label>{label}</label>
-
       <input
-        ref={inputRef}
         id={id}
-        type="password"
+        type={type}
         name={name}
         value={value}
         onChange={onChange}

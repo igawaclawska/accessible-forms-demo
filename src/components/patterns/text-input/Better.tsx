@@ -1,3 +1,4 @@
+import type { TextInputProps } from "../types";
 import ErrorMessage from "../../ui/ErrorMessage";
 import styles from "./Better.module.css";
 import HelperText from "../../ui/HelperText";
@@ -14,7 +15,7 @@ export default function TextInputBetterA11y({
   error,
   helperText,
   inputRef,
-}) {
+}: TextInputProps) {
   const helperId = helperText ? `${id}-helper` : "";
   const errorId = error ? `${id}-error` : "";
 

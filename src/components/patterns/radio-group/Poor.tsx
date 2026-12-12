@@ -1,3 +1,4 @@
+import type { RadioGroupProps } from "../types";
 import PoorErrorMessage from "../../ui/PoorErrorMessage";
 import styles from "./Poor.module.css";
 
@@ -8,10 +9,10 @@ export default function RadioGroupPoorA11y({
   onChange,
   error,
   name,
-}) {
+}: RadioGroupProps) {
   const groupName = name || label.replace(/\s/g, "").toLowerCase();
 
-  const handleClick = (value) => {
+  const handleClick = (value: string) => {
     if (onChange) {
       onChange({ target: { name: groupName, value } });
     }

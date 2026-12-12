@@ -1,3 +1,4 @@
+import type { CheckboxGroupProps } from "../types";
 import styles from "./Poor.module.css";
 import PoorErrorMessage from "../../ui/PoorErrorMessage";
 
@@ -7,7 +8,7 @@ export default function CheckboxGroupPoorA11y({
   selected,
   onChange,
   error,
-}) {
+}: CheckboxGroupProps) {
   return (
     <div className={styles.styledCheckboxGroup}>
       <div className={styles.groupLabel}>{label}</div>

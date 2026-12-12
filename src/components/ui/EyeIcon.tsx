@@ -1,4 +1,4 @@
-export default function EyeIcon({ isOpen }) {
+export default function EyeIcon({ isOpen }: { isOpen: boolean }) {
   return isOpen ? (
     <svg
       xmlns="http://www.w3.org/2000/svg"

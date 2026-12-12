@@ -1,7 +1,7 @@
-import { COMMENTS_MAX_LENGTH } from "./fields";
+import { COMMENTS_MAX_LENGTH, type FormErrors, type FormValues } from "./fields";
 
-export const validate = (values) => {
-  const errors = {};
+export const validate = (values: FormValues): FormErrors => {
+  const errors: FormErrors = {};
   if (!values.email) {
     errors.email = "Email is required";
   } else if (!/\S+@\S+\.\S+/.test(values.email)) {

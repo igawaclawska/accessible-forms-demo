@@ -1,3 +1,4 @@
+import type { TextareaCounterProps } from "../types";
 import styles from "./Better.module.css";
 import ErrorMessage from "../../ui/ErrorMessage";
 import { useEffect, useState } from "react";
@@ -11,7 +12,7 @@ export default function TextareaInputBetterA11y({
   helperText,
   maxLength,
   inputRef,
-}) {
+}: TextareaCounterProps) {
   const helperId = helperText ? `${id}-helper` : "";
   const errorId = error ? `${id}-error` : "";
 

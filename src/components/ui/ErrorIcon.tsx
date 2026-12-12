@@ -1,4 +1,11 @@
-const ErrorIcon = ({ color = "red", size = "16px", ...props }) => {
+import type { SVGProps } from "react";
+
+interface ErrorIconProps extends SVGProps<SVGSVGElement> {
+  color?: string;
+  size?: string;
+}
+
+const ErrorIcon = ({ color = "red", size = "16px", ...props }: ErrorIconProps) => {
   return (
     <svg
       {...props}

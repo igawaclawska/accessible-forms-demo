@@ -1,3 +1,4 @@
+import type { PasswordProps } from "../types";
 import { useState } from "react";
 import ErrorMessage from "../../ui/ErrorMessage";
 import styles from "./Better.module.css";
@@ -15,7 +16,7 @@ export default function PasswordInputBetterA11y({
   error,
   helperText,
   inputRef,
-}) {
+}: PasswordProps) {
   const [showPassword, setShowPassword] = useState(false);
 
   const helperId = helperText ? `${id}-helper` : "";

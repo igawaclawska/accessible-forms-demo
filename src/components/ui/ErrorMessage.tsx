@@ -1,7 +1,13 @@
 import ErrorIcon from "./ErrorIcon";
 import styles from "./ErrorMessage.module.css";
 
-export default function ErrorMessage({ error, id }) {
+export default function ErrorMessage({
+  error,
+  id,
+}: {
+  error?: string;
+  id?: string;
+}) {
   if (!error) return null;
   return (
     <div className={styles.errorMsg} id={id} aria-live="polite">
