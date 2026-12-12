@@ -7,20 +7,15 @@ export default function Footer() {
         <p className={styles.footerBrand}>Accessible Forms Demo</p>
         <nav className={styles.footerNav}>
           <a
-            href=""
-            target="_blank"
-            rel="noopener noreferrer"
+            href="https://github.com/igawaclawska/accessible-forms-demo"
             className={styles.footerLink}
           >
             GitHub
           </a>
-          <a href="mailto:info@brightpath.com" className={styles.footerLink}>
-            Contact
-          </a>
         </nav>
         <p className={styles.footerCopyright}>
-          &copy; {new Date().getFullYear()} Accessible Forms Demo. All rights
-          reserved.
+          &copy; {new Date().getFullYear()} Iga Waclawska. Released under the
+          MIT License.
         </p>
       </div>
     </footer>
