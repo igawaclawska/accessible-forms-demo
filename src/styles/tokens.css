@@ -1,0 +1,41 @@
+/*
+  Design tokens. Components use these variables instead of raw values,
+  so a color or the focus ring changes in one place.
+*/
+:root {
+  /* Text and surfaces */
+  --color-text: hsl(0, 0%, 15%);
+  --color-text-muted: #555;
+  --color-ink: #000;
+  --color-background: #fff;
+  --color-surface-hover: #f2f2f2;
+  --color-surface-selected: #eaeaea;
+
+  /* Borders */
+  --color-border: #444444;
+  --color-border-strong: #2c2c2c;
+
+  /* Brand and actions */
+  --color-accent: #005fcc;
+  --color-accent-dark: #003e8a;
+  --color-selected: #242424;
+  --color-selected-text: #0d3c74;
+
+  /* Feedback */
+  --color-error: #c00;
+
+  /* Header and footer */
+  --color-chrome: #23272f;
+  --color-chrome-text: #fff;
+  --color-chrome-link-hover: #e0e0e0;
+  --color-footer-link-hover: #ffd700;
+  --shadow-chrome: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  /* Focus: one ring for every control */
+  --color-focus: #005fcc;
+  --focus-ring: 2px solid var(--color-focus);
+  --focus-ring-offset: 2px;
+
+  /* Layout */
+  --max-width: 75rem;
+}
